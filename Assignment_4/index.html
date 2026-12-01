@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Connect</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Secure Connect</h1>
+      <p>Secure notes and real-time communication platform</p>
+    </header>
+
+    <section class="panel" id="authPanel">
+      <h2>Account</h2>
+      <div class="grid">
+        <form id="signupForm">
+          <h3>Create account</h3>
+          <input name="username" placeholder="Username" required>
+          <input name="email" type="email" placeholder="Email" required>
+          <input name="password" type="password" placeholder="Password (min 6 chars)" required>
+          <button>Sign up</button>
+        </form>
+        <form id="loginForm">
+          <h3>Login</h3>
+          <input name="email" type="email" placeholder="Email" required>
+          <input name="password" type="password" placeholder="Password" required>
+          <button>Login</button>
+        </form>
+      </div>
+      <p id="authMessage" class="message"></p>
+    </section>
+
+    <section class="panel hidden" id="appPanel">
+      <div class="toolbar">
+        <div><h2>Welcome, <span id="username"></span></h2><small id="role"></small></div>
+        <button id="logoutButton" class="secondary">Logout</button>
+      </div>
+
+      <div class="grid">
+        <section>
+          <h3>My Notes</h3>
+          <form id="noteForm">
+            <input name="title" placeholder="Note title" required>
+            <textarea name="content" placeholder="Write your note..." required></textarea>
+            <button>Save note</button>
+          </form>
+          <div id="notesList"></div>
+        </section>
+
+        <section>
+          <h3>General Chat</h3>
+          <div id="chatMessages" class="chat"></div>
+          <form id="chatForm" class="chatForm">
+            <input name="message" placeholder="Type a message..." maxlength="500" required>
+            <button>Send</button>
+          </form>
+          <p id="chatStatus" class="muted">Chat not connected</p>
+        </section>
+      </div>
+      <p id="appMessage" class="message"></p>
+    </section>
+    <footer>Lab 4 · Node.js · Express · JWT · MongoDB · Socket.IO</footer>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
